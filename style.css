@@ -1,0 +1,270 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px; /* supaya judul tidak tertutup header saat klik menu */
+}
+
+
+body {
+    font-family: "Montserrat", sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    color: #1f2933;
+    background-color: #f4f7f6;
+}
+
+h1 { font-size: 2.2rem; line-height: 1.25; }
+h2 { font-size: 1.7rem; line-height: 1.3; margin-bottom: 1.25rem; }
+h3 { font-size: 1.15rem; line-height: 1.4; margin-bottom: 0.5rem; }
+
+p { max-width: 65ch; }
+
+a { color: inherit; }
+
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.9rem 2rem;
+    background-color: #12343b;
+    color: #ffffff;
+}
+
+.brand {
+    font-weight: 700;
+    font-size: 1.25rem;
+    text-decoration: none;
+}
+
+.nav-list {
+    display: flex;          
+    gap: 1.5rem;
+    list-style: none;
+}
+
+.nav-list a {
+    text-decoration: none;
+    font-weight: 600;
+    padding: 0.25rem 0;
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.2s;
+}
+
+.nav-list a:hover {
+    border-bottom-color: #f2b134;
+}
+
+
+.hero {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
+    padding: 5rem 2rem;
+    background-color: #1c5560;
+    color: #ffffff;
+}
+
+.hero h1 {
+    max-width: 22ch;
+}
+
+
+.section {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+}
+
+
+.btn {
+    display: inline-block;
+    padding: 0.7rem 1.4rem;
+    border: none;
+    border-radius: 8px;
+    background-color: #f2b134;
+    color: #12343b;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+.btn:hover {
+    background-color: #ffc95c;
+    transform: translateY(-2px);
+}
+
+.btn:focus-visible,
+.nav-list a:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid #f2b134;
+    outline-offset: 2px;
+}
+
+
+.card {
+    margin-bottom: 1rem;
+    padding: 1.5rem;
+    background-color: #ffffff;
+    border: 1px solid #dde5e3;
+    border-radius: 12px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(18, 52, 59, 0.12);
+}
+
+.card .btn {
+    margin-top: 1rem;
+    background-color: #12343b;
+    color: #ffffff;
+}
+
+.card .btn:hover {
+    background-color: #1c5560;
+}
+
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+}
+
+.project-grid .card {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 0;
+}
+
+.project-grid .card .btn {
+    align-self: flex-start;
+    margin-top: auto; 
+}
+
+.project-grid .card p {
+    margin-bottom: 1rem;
+}
+
+
+.skill-card {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 0.75rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid #e3eae8;
+}
+
+th {
+    background-color: #eaf1ef;
+    font-weight: 600;
+}
+
+tbody tr:hover {
+    background-color: #f7faf9;
+}
+
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    max-width: 600px;
+}
+
+.contact-form label {
+    font-weight: 600;
+}
+
+.contact-form input,
+.contact-form textarea {
+    padding: 0.7rem 0.9rem;
+    border: 1px solid #b8c4c1;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 1rem;
+}
+
+.contact-form textarea {
+    resize: vertical;
+}
+
+.contact-form .btn {
+    align-self: flex-start;
+    margin-top: 0.75rem;
+    background-color: #f2b134;
+    color: #12343b;
+}
+
+/* ===== Footer ===== */
+.site-footer {
+    padding: 1.5rem 2rem;
+    text-align: center;
+    background-color: #12343b;
+    color: #ffffff;
+    font-size: 0.9rem;
+}
+
+.site-footer p {
+    max-width: none;
+}
+
+
+@media (max-width: 768px) {
+    h1 { font-size: 1.7rem; }
+    h2 { font-size: 1.4rem; }
+
+    .site-header {
+        flex-direction: column;
+        gap: 0.5rem;
+        padding: 0.75rem 1rem;
+    }
+
+    .nav-list {
+        gap: 1rem;
+    }
+
+    .hero {
+        padding: 3rem 1rem;
+    }
+
+    .section {
+        padding: 2rem 1rem;
+    }
+
+   
+    .project-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-form {
+        max-width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+}
